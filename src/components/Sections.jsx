@@ -1,0 +1,392 @@
+import { useState, useEffect } from 'react'
+import { motion } from 'framer-motion'
+import { navLinks } from '../data/content'
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <nav className={`nav ${scrolled ? 'scrolled' : ''}`}>
+      <a href="#" className="nav-logo">
+        <img src="/screen.png" alt="Seyquanta Labs" />
+        <div className="nav-logo-text">
+          SEYQUANTA
+          <span>LABS</span>
+        </div>
+      </a>
+
+      <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
+        {navLinks.map((link) => (
+          <li key={link.href}>
+            <a href={link.href} onClick={() => setMenuOpen(false)}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <a href="#contact" className="nav-cta">
+        Get in Touch
+      </a>
+
+      <button
+        className="nav-toggle"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle menu"
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+    </nav>
+  )
+}
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] },
+  }),
+}
+
+export function Hero() {
+  return (
+    <section className="hero" id="home">
+      <motion.div
+        className="hero-badge"
+        initial="hidden"
+        animate="visible"
+        variants={fadeUp}
+      >
+        Empowering Businesses Through Technology
+      </motion.div>
+
+      <motion.h1
+        className="hero-title"
+        initial="hidden"
+        animate="visible"
+        variants={fadeUp}
+        custom={1}
+      >
+        Smart Software
+        <br />
+        Solutions for <span className="highlight">Modern</span>
+        <br />
+        Businesses
+      </motion.h1>
+
+      <motion.p
+        className="hero-description"
+        initial="hidden"
+        animate="visible"
+        variants={fadeUp}
+        custom={2}
+      >
+        We build ERP, POS, and custom software solutions for businesses with
+        reliable hosting, maintenance, and ongoing support.
+      </motion.p>
+
+      <motion.div
+        className="hero-actions"
+        initial="hidden"
+        animate="visible"
+        variants={fadeUp}
+        custom={3}
+      >
+        <a href="#contact" className="btn-primary">
+          Start a Project
+        </a>
+        <a href="#services" className="btn-secondary">
+          Explore Services
+        </a>
+      </motion.div>
+
+      <motion.div
+        className="hero-stats"
+        initial="hidden"
+        animate="visible"
+        variants={fadeUp}
+        custom={4}
+      >
+        <div className="stat-item">
+          <h3>ERP</h3>
+          <p>Enterprise Systems</p>
+        </div>
+        <div className="stat-item">
+          <h3>POS</h3>
+          <p>Retail Solutions</p>
+        </div>
+        <div className="stat-item">
+          <h3>Cloud</h3>
+          <p>Secure Hosting</p>
+        </div>
+      </motion.div>
+
+      <div className="scroll-indicator">SCROLL</div>
+    </section>
+  )
+}
+
+export function About() {
+  return (
+    <section id="about">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        variants={fadeUp}
+      >
+        <span className="section-label">About Us</span>
+        <h2 className="section-title">Building Digital Solutions That Scale</h2>
+        <p className="section-subtitle">
+          We are a passionate startup IT company focused on building reliable and
+          affordable digital solutions for businesses. Our team specializes in ERP
+          systems, POS solutions, custom software development, business websites,
+          and cloud-hosted applications.
+        </p>
+        <p className="section-subtitle" style={{ marginTop: '1rem' }}>
+          We help businesses automate operations, improve productivity, and grow
+          with technology. Our mission is to help businesses digitize operations
+          with affordable, scalable, and reliable technology solutions.
+        </p>
+      </motion.div>
+    </section>
+  )
+}
+
+export function Services({ services }) {
+  return (
+    <section id="services">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        variants={fadeUp}
+      >
+        <span className="section-label">Services</span>
+        <h2 className="section-title">What We Do</h2>
+        <p className="section-subtitle">
+          Modern software solutions including ERP systems, POS platforms, websites,
+          mobile apps, and cloud-hosted business systems.
+        </p>
+      </motion.div>
+
+      <div className="cards-grid">
+        {services.map((service, i) => (
+          <motion.div
+            key={service.title}
+            className="card"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-40px' }}
+            variants={fadeUp}
+            custom={i * 0.5}
+          >
+            <div className="card-icon">{service.icon}</div>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Products({ products }) {
+  return (
+    <section id="products">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        variants={fadeUp}
+      >
+        <span className="section-label">Products</span>
+        <h2 className="section-title">In-House Solutions</h2>
+        <p className="section-subtitle">
+          Our in-house products are designed to simplify business operations while
+          remaining affordable and scalable.
+        </p>
+      </motion.div>
+
+      <div className="products-grid">
+        {products.map((product, i) => (
+          <motion.div
+            key={product}
+            className="product-item"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={i * 0.3}
+          >
+            <div className="product-dot" />
+            <span>{product}</span>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function WhyUs({ features }) {
+  return (
+    <section id="why-us">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        variants={fadeUp}
+      >
+        <span className="section-label">Why Choose Us</span>
+        <h2 className="section-title">Reliable Software. Real Business Growth.</h2>
+        <p className="section-subtitle">
+          Smart solutions for smart businesses — built with security, scalability,
+          and support at the core.
+        </p>
+      </motion.div>
+
+      <div className="features-grid">
+        {features.map((feature, i) => (
+          <motion.div
+            key={feature.title}
+            className="feature-item"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={i * 0.3}
+          >
+            <div>
+              <h4>{feature.title}</h4>
+              <p>{feature.description}</p>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Infrastructure({ tags }) {
+  return (
+    <section id="infrastructure">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        variants={fadeUp}
+      >
+        <span className="section-label">Infrastructure & Hosting</span>
+        <h2 className="section-title">Secure Cloud Infrastructure</h2>
+      </motion.div>
+
+      <motion.div
+        className="infra-block"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={fadeUp}
+        custom={1}
+      >
+        <p>
+          Our systems are deployed using secure cloud infrastructure with
+          containerized applications, automated backups, HTTPS security, and
+          scalable VPS hosting environments. We provide reliable and secure access
+          for businesses through managed cloud platforms and branded client
+          portals.
+        </p>
+        <div className="infra-tags">
+          {tags.map((tag) => (
+            <span key={tag} className="infra-tag">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </motion.div>
+    </section>
+  )
+}
+
+export function Projects() {
+  return (
+    <section id="projects">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        variants={fadeUp}
+      >
+        <span className="section-label">Projects</span>
+        <h2 className="section-title">Digital Transformation in Action</h2>
+        <p className="section-subtitle">
+          We work on ongoing software projects for retail, business management,
+          automation, and digital transformation — delivering solutions that drive
+          measurable results.
+        </p>
+      </motion.div>
+    </section>
+  )
+}
+
+export function Contact() {
+  return (
+    <section id="contact" className="contact-section">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        variants={fadeUp}
+      >
+        <span className="section-label">Contact</span>
+        <h2 className="section-title">Let&apos;s Build Something Together</h2>
+        <p className="section-subtitle">
+          Contact us for ERP systems, POS solutions, custom software, websites,
+          and business automation projects.
+        </p>
+      </motion.div>
+
+      <motion.form
+        className="contact-form"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={fadeUp}
+        custom={1}
+        onSubmit={(e) => e.preventDefault()}
+      >
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Email Address" required />
+        <textarea placeholder="Tell us about your project..." required />
+        <button type="submit" className="btn-primary">
+          Send Message
+        </button>
+      </motion.form>
+    </section>
+  )
+}
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div>
+        <div className="footer-brand">
+          SEYQUANTA <span>LABS</span>
+        </div>
+        <p className="footer-tagline">Digital Solutions Built for Your Business</p>
+      </div>
+      <p className="footer-copy">
+        &copy; {new Date().getFullYear()} Seyquanta Labs. All rights reserved.
+      </p>
+    </footer>
+  )
+}
