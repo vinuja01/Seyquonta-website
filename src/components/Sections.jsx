@@ -339,6 +339,59 @@ export function Projects() {
 }
 
 export function Contact() {
+  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [status, setStatus] = useState('idle')
+  const [feedback, setFeedback] = useState('')
+
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setForm((prev) => ({ ...prev, [name]: value }))
+    if (status === 'error') {
+      setStatus('idle')
+      setFeedback('')
+    }
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setStatus('sending')
+    setFeedback('')
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+
+      const data = await res.json().catch(() => ({}))
+
+      if (!res.ok) {
+        if (res.status === 502 || res.status === 503) {
+          throw new Error(
+            data.error ||
+              'Contact service is unavailable. Run npm run dev:server (or npm run dev:all) in another terminal.'
+          )
+        }
+        throw new Error(data.error || 'Failed to send message.')
+      }
+
+      setStatus('success')
+      setFeedback(data.message || 'Thanks! We will get back to you soon.')
+      setForm({ name: '', email: '', message: '' })
+    } catch (err) {
+      setStatus('error')
+      const isNetwork =
+        err instanceof TypeError ||
+        (err.message && err.message.includes('Failed to fetch'))
+      setFeedback(
+        isNetwork
+          ? 'Cannot reach the contact server. Start it with: npm run dev:server'
+          : err.message || 'Something went wrong. Please try again.'
+      )
+    }
+  }
+
   return (
     <section id="contact" className="contact-section">
       <motion.div
@@ -362,13 +415,48 @@ export function Contact() {
         viewport={{ once: true }}
         variants={fadeUp}
         custom={1}
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={handleSubmit}
       >
-        <input type="text" placeholder="Your Name" required />
-        <input type="email" placeholder="Email Address" required />
-        <textarea placeholder="Tell us about your project..." required />
-        <button type="submit" className="btn-primary">
-          Send Message
+        <input
+          type="text"
+          name="name"
+          placeholder="Your Name"
+          value={form.name}
+          onChange={handleChange}
+          required
+          disabled={status === 'sending'}
+        />
+        <input
+          type="email"
+          name="email"
+          placeholder="Email Address"
+          value={form.email}
+          onChange={handleChange}
+          required
+          disabled={status === 'sending'}
+        />
+        <textarea
+          name="message"
+          placeholder="Tell us about your project..."
+          value={form.message}
+          onChange={handleChange}
+          required
+          disabled={status === 'sending'}
+        />
+        {feedback && (
+          <p
+            className={`contact-feedback contact-feedback--${status === 'success' ? 'success' : 'error'}`}
+            role="status"
+          >
+            {feedback}
+          </p>
+        )}
+        <button
+          type="submit"
+          className="btn-primary"
+          disabled={status === 'sending'}
+        >
+          {status === 'sending' ? 'Sending...' : 'Send Message'}
         </button>
       </motion.form>
     </section>

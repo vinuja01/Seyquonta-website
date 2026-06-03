@@ -23,10 +23,20 @@ Derived from the Seyquanta Labs logo:
 
 ```bash
 npm install
-npm run dev
+cp .env.example .env   # Windows: copy .env.example .env
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Edit `.env` and set your Gmail **App Password** for `SMTP_PASS` (see [Google App Passwords](https://myaccount.google.com/apppasswords)).
+
+Run the frontend and contact API together:
+
+```bash
+npm run dev:all
+```
+
+Or in two terminals: `npm run dev` and `npm run dev:server`.
+
+Open [http://localhost:5173](http://localhost:5173) in your browser. Contact form submissions are sent to the address in `CONTACT_TO_EMAIL` (default: `vinujayasinghe01@gmail.com`).
 
 ## Build for Production
 
