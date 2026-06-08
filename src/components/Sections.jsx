@@ -50,17 +50,19 @@ export default function Navbar() {
 }
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 40 },
   visible: (i = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.8, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] },
   }),
 }
 
 export function Hero() {
   return (
     <section className="hero" id="home">
+      <div className="hero-glow" aria-hidden="true" />
+
       <motion.div
         className="hero-badge"
         initial="hidden"
@@ -140,20 +142,23 @@ export function About() {
   return (
     <section id="about">
       <motion.div
+        className="section-panel"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-80px' }}
         variants={fadeUp}
       >
         <span className="section-label">About Us</span>
-        <h2 className="section-title">Building Digital Solutions That Scale</h2>
+        <h2 className="section-title">
+          Building Digital Solutions <span className="accent">That Scale</span>
+        </h2>
         <p className="section-subtitle">
           We are a passionate startup IT company focused on building reliable and
           affordable digital solutions for businesses. Our team specializes in ERP
           systems, POS solutions, custom software development, business websites,
           and cloud-hosted applications.
         </p>
-        <p className="section-subtitle" style={{ marginTop: '1rem' }}>
+        <p className="section-subtitle" style={{ marginTop: '1.25rem' }}>
           We help businesses automate operations, improve productivity, and grow
           with technology. Our mission is to help businesses digitize operations
           with affordable, scalable, and reliable technology solutions.
@@ -173,7 +178,9 @@ export function Services({ services }) {
         variants={fadeUp}
       >
         <span className="section-label">Services</span>
-        <h2 className="section-title">What We Do</h2>
+        <h2 className="section-title">
+          What <span className="accent">We Do</span>
+        </h2>
         <p className="section-subtitle">
           Modern software solutions including ERP systems, POS platforms, websites,
           mobile apps, and cloud-hosted business systems.
@@ -189,8 +196,9 @@ export function Services({ services }) {
             whileInView="visible"
             viewport={{ once: true, margin: '-40px' }}
             variants={fadeUp}
-            custom={i * 0.5}
+            custom={i * 0.4}
           >
+            <span className="card-number">{String(i + 1).padStart(2, '0')}</span>
             <div className="card-icon">{service.icon}</div>
             <h3>{service.title}</h3>
             <p>{service.description}</p>
@@ -211,7 +219,9 @@ export function Products({ products }) {
         variants={fadeUp}
       >
         <span className="section-label">Products</span>
-        <h2 className="section-title">In-House Solutions</h2>
+        <h2 className="section-title">
+          In-House <span className="accent">Solutions</span>
+        </h2>
         <p className="section-subtitle">
           Our in-house products are designed to simplify business operations while
           remaining affordable and scalable.
@@ -227,9 +237,9 @@ export function Products({ products }) {
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeUp}
-            custom={i * 0.3}
+            custom={i * 0.2}
           >
-            <div className="product-dot" />
+            <span className="product-index">{String(i + 1).padStart(2, '0')}</span>
             <span>{product}</span>
           </motion.div>
         ))}
@@ -248,7 +258,9 @@ export function WhyUs({ features }) {
         variants={fadeUp}
       >
         <span className="section-label">Why Choose Us</span>
-        <h2 className="section-title">Reliable Software. Real Business Growth.</h2>
+        <h2 className="section-title">
+          Reliable Software. <span className="accent">Real Growth.</span>
+        </h2>
         <p className="section-subtitle">
           Smart solutions for smart businesses — built with security, scalability,
           and support at the core.
@@ -264,12 +276,10 @@ export function WhyUs({ features }) {
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeUp}
-            custom={i * 0.3}
+            custom={i * 0.2}
           >
-            <div>
-              <h4>{feature.title}</h4>
-              <p>{feature.description}</p>
-            </div>
+            <h4>{feature.title}</h4>
+            <p>{feature.description}</p>
           </motion.div>
         ))}
       </div>
@@ -287,7 +297,9 @@ export function Infrastructure({ tags }) {
         variants={fadeUp}
       >
         <span className="section-label">Infrastructure & Hosting</span>
-        <h2 className="section-title">Secure Cloud Infrastructure</h2>
+        <h2 className="section-title">
+          Secure <span className="accent">Cloud Infrastructure</span>
+        </h2>
       </motion.div>
 
       <motion.div
@@ -327,8 +339,20 @@ export function Projects() {
         variants={fadeUp}
       >
         <span className="section-label">Projects</span>
-        <h2 className="section-title">Digital Transformation in Action</h2>
-        <p className="section-subtitle">
+        <h2 className="section-title">
+          Digital Transformation <span className="accent">in Action</span>
+        </h2>
+      </motion.div>
+
+      <motion.div
+        className="projects-panel"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={fadeUp}
+        custom={1}
+      >
+        <p>
           We work on ongoing software projects for retail, business management,
           automation, and digital transformation — delivering solutions that drive
           measurable results.
@@ -401,64 +425,67 @@ export function Contact() {
         variants={fadeUp}
       >
         <span className="section-label">Contact</span>
-        <h2 className="section-title">Let&apos;s Build Something Together</h2>
+        <h2 className="section-title">
+          Let&apos;s Build <span className="accent">Something Together</span>
+        </h2>
         <p className="section-subtitle">
           Contact us for ERP systems, POS solutions, custom software, websites,
           and business automation projects.
         </p>
       </motion.div>
 
-      <motion.form
-        className="contact-form"
+      <motion.div
+        className="contact-form-wrapper"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
         variants={fadeUp}
         custom={1}
-        onSubmit={handleSubmit}
       >
-        <input
-          type="text"
-          name="name"
-          placeholder="Your Name"
-          value={form.name}
-          onChange={handleChange}
-          required
-          disabled={status === 'sending'}
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Email Address"
-          value={form.email}
-          onChange={handleChange}
-          required
-          disabled={status === 'sending'}
-        />
-        <textarea
-          name="message"
-          placeholder="Tell us about your project..."
-          value={form.message}
-          onChange={handleChange}
-          required
-          disabled={status === 'sending'}
-        />
-        {feedback && (
-          <p
-            className={`contact-feedback contact-feedback--${status === 'success' ? 'success' : 'error'}`}
-            role="status"
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            value={form.name}
+            onChange={handleChange}
+            required
+            disabled={status === 'sending'}
+          />
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            value={form.email}
+            onChange={handleChange}
+            required
+            disabled={status === 'sending'}
+          />
+          <textarea
+            name="message"
+            placeholder="Tell us about your project..."
+            value={form.message}
+            onChange={handleChange}
+            required
+            disabled={status === 'sending'}
+          />
+          {feedback && (
+            <p
+              className={`contact-feedback contact-feedback--${status === 'success' ? 'success' : 'error'}`}
+              role="status"
+            >
+              {feedback}
+            </p>
+          )}
+          <button
+            type="submit"
+            className="btn-primary"
+            disabled={status === 'sending'}
           >
-            {feedback}
-          </p>
-        )}
-        <button
-          type="submit"
-          className="btn-primary"
-          disabled={status === 'sending'}
-        >
-          {status === 'sending' ? 'Sending...' : 'Send Message'}
-        </button>
-      </motion.form>
+            {status === 'sending' ? 'Sending...' : 'Send Message'}
+          </button>
+        </form>
+      </motion.div>
     </section>
   )
 }
